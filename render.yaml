@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: billbuddy-demo
+    runtime: docker
+    plan: free
+    healthCheckPath: /login.html
+    envVars:
+      - key: DB_URL
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: REMEMBER_SECRET
+        generateValue: true

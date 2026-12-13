@@ -1,0 +1,10 @@
+target/
+.env*
+*.log
+*.zip
+*.pem
+*.key
+*.dump
+.idea/
+.vscode/
+application-local.properties

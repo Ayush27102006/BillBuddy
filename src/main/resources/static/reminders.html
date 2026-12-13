@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reminders · BillBuddy</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <main class="main">
+    <div class="content">
+      <div class="flex-between wrap gap-14 mb-24">
+        <div>
+          <div class="h1">Notification centre</div>
+          <div class="muted" style="margin-top:3px">Invoice and bill reminders, generated automatically and idempotently.</div>
+        </div>
+        <div class="flex gap-10 no-print">
+          <button class="btn" id="scan-btn"><i data-lucide="refresh-cw"></i> Scan now</button>
+          <button class="btn" id="read-all-btn"><i data-lucide="check-check"></i> Mark all read</button>
+          <button class="btn btn-primary" id="add-btn"><i data-lucide="plus"></i> Add reminder</button>
+        </div>
+      </div>
+
+      <div class="stat-strip mb-16" id="stats">
+        <div><div class="label">Reminders</div><div class="value">—</div></div>
+        <div><div class="label">Unread</div><div class="value">—</div></div>
+        <div><div class="label">Invoice alerts</div><div class="value">—</div></div>
+        <div><div class="label">Bill alerts</div><div class="value">—</div></div>
+      </div>
+
+      <div class="card">
+        <div class="tabs" style="margin-bottom:14px">
+          <button class="tab active" data-filter="ALL">All</button>
+          <button class="tab" data-filter="UNREAD">Unread</button>
+          <button class="tab" data-filter="INVOICE">Invoices</button>
+          <button class="tab" data-filter="BILL">Bills &amp; manual</button>
+          <button class="tab" data-filter="PAYMENT">Payments</button>
+        </div>
+        <div class="list" id="rows">
+          <div class="skeleton" style="height:54px;margin-bottom:8px"></div>
+          <div class="skeleton" style="height:54px;margin-bottom:8px"></div>
+          <div class="skeleton" style="height:54px"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/assets/lucide.min.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/pages/reminders.js"></script>
+</body>
+</html>

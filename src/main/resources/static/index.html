@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BillBuddy · Your finances, simplified.</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div style="min-height:100vh;display:grid;place-items:center">
+    <div class="empty-state">
+      <div class="brand-mark" style="margin:0 auto 14px;width:44px;height:44px">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M6.5 3.5h9.2L19 6.8v13.7l-2.6-1.5-2.5 1.5-2.5-1.5-2.5 1.5-2.4-1.4V3.5Z" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 8.6h5.4M9 12h5.4M9 15.4h3.2" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </div>
+      <div class="empty-title">Opening BillBuddy…</div>
+      <div class="empty-sub">If nothing happens, <a href="/login.html" style="color:var(--primary-2)">sign in</a>.</div>
+    </div>
+  </div>
+  <script src="/assets/lucide.min.js"></script>
+  <script src="/js/app.js"></script>
+  <script>
+    fetch('/api/auth/status', { credentials: 'same-origin' })
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        window.location.replace(data && data.authenticated ? '/dashboard.html' : '/login.html');
+      })
+      .catch(function () { window.location.replace('/login.html'); });
+  </script>
+</body>
+</html>

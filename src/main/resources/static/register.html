@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create account · BillBuddy</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div class="auth">
+    <section class="auth-art">
+      <a class="brand" href="/login.html" style="padding:0">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M6.5 3.5h9.2L19 6.8v13.7l-2.6-1.5-2.5 1.5-2.5-1.5-2.5 1.5-2.4-1.4V3.5Z" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 8.6h5.4M9 12h5.4M9 15.4h3.2" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </span>
+        <span><span class="brand-name">BillBuddy</span><span class="brand-tag">Your finances, simplified.</span></span>
+      </a>
+
+      <div>
+        <div class="auth-headline">Start with a clean ledger.</div>
+        <p class="auth-sub">Create your workspace in under a minute. Your categories are set up for you, and your data stays in your own MySQL database.</p>
+
+        <div class="auth-points">
+          <div class="auth-point">
+            <span class="auth-point-icon"><i data-lucide="shield-check"></i></span>
+            <div>
+              <div class="auth-point-title">Passwords hashed with BCrypt</div>
+              <div class="auth-point-sub">Never stored in plain text, never logged.</div>
+            </div>
+          </div>
+          <div class="auth-point">
+            <span class="auth-point-icon"><i data-lucide="users"></i></span>
+            <div>
+              <div class="auth-point-title">Your data is scoped to you</div>
+              <div class="auth-point-sub">Every query is filtered by your account id.</div>
+            </div>
+          </div>
+          <div class="auth-point">
+            <span class="auth-point-icon"><i data-lucide="database"></i></span>
+            <div>
+              <div class="auth-point-title">Shared with the console app</div>
+              <div class="auth-point-sub">One database, two interfaces, zero duplication.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-stat-grid">
+        <div class="auth-stat"><div class="auth-stat-value">GST</div><div class="auth-stat-label">Tax-ready invoices</div></div>
+        <div class="auth-stat"><div class="auth-stat-value">PDF</div><div class="auth-stat-label">Download &amp; print</div></div>
+        <div class="auth-stat"><div class="auth-stat-value">CSV</div><div class="auth-stat-label">Every list exports</div></div>
+      </div>
+    </section>
+
+    <section class="auth-panel">
+      <div class="auth-card">
+        <h1 class="auth-title">Create your demo account</h1>
+        <p class="auth-desc">Already have one? <a href="/login.html" style="color:var(--primary-2)">Sign in</a></p>
+
+        <div class="auth-alert" id="alert" role="alert"><i data-lucide="alert-circle"></i><span id="alert-text"></span></div>
+
+        <form class="auth-form" id="register-form" novalidate>
+          <div class="field">
+            <label for="fullName">Full name</label>
+            <input class="input" id="fullName" autocomplete="name" placeholder="Demo User" required>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="username">Username</label>
+              <input class="input" id="username" autocomplete="username" placeholder="demo_user" required>
+            </div>
+            <div class="field">
+              <label for="phone">Mobile (optional)</label>
+              <input class="input" id="phone" autocomplete="tel" placeholder="9876543210" inputmode="numeric" maxlength="10">
+            </div>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input class="input" id="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="password">Password</label>
+              <input class="input" id="password" type="password" autocomplete="new-password" placeholder="8+ characters" required>
+            </div>
+            <div class="field">
+              <label for="confirm">Confirm password</label>
+              <input class="input" id="confirm" type="password" autocomplete="new-password" placeholder="Repeat password" required>
+            </div>
+          </div>
+          <div class="tiny muted" style="display:flex;gap:7px;align-items:flex-start">
+            <i data-lucide="info" style="width:14px;height:14px;flex:0 0 auto;margin-top:2px"></i>
+            <span>At least 8 characters, including a letter and a number.</span>
+          </div>
+          <button class="btn btn-primary btn-block" id="submit" type="submit" style="height:42px">
+            <i data-lucide="user-plus"></i> Create account
+          </button>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <script src="/assets/lucide.min.js"></script>
+  <script src="/js/app.js"></script>
+  <script>
+    BB.icons();
+    BB.applyTheme(BB.currentTheme());
+
+    var form = document.getElementById('register-form');
+    var submit = document.getElementById('submit');
+
+    function showError(message) {
+      document.getElementById('alert-text').textContent = message;
+      document.getElementById('alert').classList.add('show');
+      BB.icons(document.getElementById('alert'));
+    }
+
+    form.addEventListener('submit', async function (event) {
+      event.preventDefault();
+      document.getElementById('alert').classList.remove('show');
+      var password = document.getElementById('password').value;
+      var confirm = document.getElementById('confirm').value;
+      if (password !== confirm) {
+        showError('The two passwords do not match.');
+        return;
+      }
+      submit.disabled = true;
+      submit.innerHTML = '<i data-lucide="loader-circle"></i> Creating…';
+      BB.icons(submit);
+      try {
+        await BB.api('/auth/register', {
+          method: 'POST',
+          body: {
+            fullName: document.getElementById('fullName').value.trim(),
+            username: document.getElementById('username').value.trim(),
+            email: document.getElementById('email').value.trim(),
+            phone: document.getElementById('phone').value.trim(),
+            password: password
+          }
+        });
+        window.location.href = '/dashboard.html';
+      } catch (err) {
+        showError(err.message);
+        submit.disabled = false;
+        submit.innerHTML = '<i data-lucide="user-plus"></i> Create account';
+        BB.icons(submit);
+      }
+    });
+  </script>
+</body>
+</html>

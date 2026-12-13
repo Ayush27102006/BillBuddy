@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · BillBuddy</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div class="auth">
+    <section class="auth-art">
+      <a class="brand" href="/login.html" style="padding:0">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M6.5 3.5h9.2L19 6.8v13.7l-2.6-1.5-2.5 1.5-2.5-1.5-2.5 1.5-2.4-1.4V3.5Z" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 8.6h5.4M9 12h5.4M9 15.4h3.2" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </span>
+        <span><span class="brand-name">BillBuddy</span><span class="brand-tag">Your finances, simplified.</span></span>
+      </a>
+
+      <div>
+        <div class="auth-headline">Every rupee, accounted for.</div>
+        <p class="auth-sub">One workspace for your customers, invoices, expenses and cash flow — with reports that actually add up.</p>
+
+        <div class="auth-points">
+          <div class="auth-point">
+            <span class="auth-point-icon"><i data-lucide="receipt-indian-rupee"></i></span>
+            <div>
+              <div class="auth-point-title">Invoices with GST, discounts and part-payments</div>
+              <div class="auth-point-sub">Automatic numbering, statuses and printable PDFs.</div>
+            </div>
+          </div>
+          <div class="auth-point">
+            <span class="auth-point-icon"><i data-lucide="line-chart"></i></span>
+            <div>
+              <div class="auth-point-title">Live dashboards and financial reports</div>
+              <div class="auth-point-sub">Income vs expense, category splits and net cash flow.</div>
+            </div>
+          </div>
+          <div class="auth-point">
+            <span class="auth-point-icon"><i data-lucide="repeat"></i></span>
+            <div>
+              <div class="auth-point-title">Recurring bills and reminders</div>
+              <div class="auth-point-sub">Never miss rent, internet or a subscription again.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-stat-grid">
+        <div class="auth-stat"><div class="auth-stat-value">₹ INR</div><div class="auth-stat-label">Indian formatting</div></div>
+        <div class="auth-stat"><div class="auth-stat-value">100%</div><div class="auth-stat-label">Your data, your MySQL</div></div>
+        <div class="auth-stat"><div class="auth-stat-value">2-in-1</div><div class="auth-stat-label">Web + console</div></div>
+      </div>
+    </section>
+
+    <section class="auth-panel">
+      <div class="auth-card">
+        <div class="brand" style="display:none"></div>
+        <h1 class="auth-title">Welcome back</h1>
+        <p class="auth-desc">Sign in to your BillBuddy workspace.</p>
+
+        <div class="auth-alert" id="alert" role="alert"><i data-lucide="alert-circle"></i><span id="alert-text"></span></div>
+
+        <form class="auth-form" id="login-form" novalidate>
+          <div class="field">
+            <label for="identifier">Username or email</label>
+            <input class="input" id="identifier" name="identifier" autocomplete="username" placeholder="Username or email" required>
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <div style="position:relative">
+              <input class="input" id="password" name="password" type="password" autocomplete="current-password" placeholder="••••••••" required style="padding-right:42px">
+              <button type="button" id="toggle-password" class="modal-close" style="position:absolute;right:8px;top:7px" aria-label="Show password"><i data-lucide="eye"></i></button>
+            </div>
+          </div>
+          <div class="auth-meta">
+            <label class="switch">
+              <input type="checkbox" id="remember" checked>
+              <span class="switch-track"></span>
+              <span class="muted tiny">Remember me for 30 days</span>
+            </label>
+          </div>
+          <button class="btn btn-primary btn-block" id="submit" type="submit" style="height:42px">
+            <i data-lucide="log-in"></i> Sign in
+          </button>
+        </form>
+
+        <div class="auth-alt">New to BillBuddy? <a href="/register.html">Create an account</a></div>
+        <p>Demo workspace. Use fictional data only.</p>
+      </div>
+    </section>
+  </div>
+
+  <script src="/assets/lucide.min.js"></script>
+  <script src="/js/app.js"></script>
+  <script>
+    BB.icons();
+    BB.applyTheme(BB.currentTheme());
+
+    // Already signed in? Go straight to the workspace.
+    fetch('/api/auth/status', { credentials: 'same-origin' })
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        if (data && data.authenticated) {
+          window.location.href = BB.qs('next') || '/dashboard.html';
+        }
+      })
+      .catch(function () { /* offline: the form will show the error */ });
+
+    var form = document.getElementById('login-form');
+    var submit = document.getElementById('submit');
+
+    document.getElementById('toggle-password').addEventListener('click', function () {
+      var input = document.getElementById('password');
+      input.type = input.type === 'password' ? 'text' : 'password';
+    });
+
+    function showError(message) {
+      var alert = document.getElementById('alert');
+      document.getElementById('alert-text').textContent = message;
+      alert.classList.add('show');
+      BB.icons(alert);
+    }
+
+    form.addEventListener('submit', async function (event) {
+      event.preventDefault();
+      document.getElementById('alert').classList.remove('show');
+      var identifier = document.getElementById('identifier').value.trim();
+      var password = document.getElementById('password').value;
+      if (!identifier || !password) {
+        showError('Enter your username/email and password.');
+        return;
+      }
+      submit.disabled = true;
+      submit.innerHTML = '<i data-lucide="loader-circle"></i> Signing in…';
+      BB.icons(submit);
+      try {
+        await BB.api('/auth/login', {
+          method: 'POST',
+          body: { identifier: identifier, password: password, rememberMe: document.getElementById('remember').checked }
+        });
+        window.location.href = BB.qs('next') || '/dashboard.html';
+      } catch (err) {
+        showError(err.message);
+        submit.disabled = false;
+        submit.innerHTML = '<i data-lucide="log-in"></i> Sign in';
+        BB.icons(submit);
+      }
+    });
+  </script>
+</body>
+</html>

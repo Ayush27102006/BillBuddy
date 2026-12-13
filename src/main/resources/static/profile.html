@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profile · BillBuddy</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <main class="main">
+    <div class="content">
+      <div class="flex-between wrap gap-14 mb-24">
+        <div>
+          <div class="h1">My profile</div>
+          <div class="muted" style="margin-top:3px">Personal and business details used on invoices and receipts.</div>
+        </div>
+      </div>
+
+      <div class="grid grid-2-1">
+        <div>
+          <div class="card mb-16">
+            <div class="card-head">
+              <div><div class="card-title">Personal details</div>
+                <div class="card-sub">Shown in the top bar and on your account.</div></div>
+              <i data-lucide="user-round" style="width:18px;height:18px;color:var(--primary-2)"></i>
+            </div>
+            <form id="personal-form" class="form-grid" novalidate>
+              <div class="field"><label>Full name</label>
+                <input class="input" name="fullName" autocomplete="name" required></div>
+              <div class="field"><label>Email</label>
+                <input class="input" name="email" type="email" autocomplete="email" required></div>
+              <div class="field"><label>Mobile</label>
+                <input class="input" name="phone" autocomplete="tel" maxlength="10" placeholder="9876543210"></div>
+              <div class="field"><label>Username</label>
+                <input class="input" name="username" disabled></div>
+              <div class="field span-2"><label>Address</label>
+                <textarea class="textarea" name="address" placeholder="Street, city, state, PIN"></textarea></div>
+            </form>
+          </div>
+
+          <div class="card mb-16">
+            <div class="card-head">
+              <div><div class="card-title">Business details</div>
+                <div class="card-sub">These appear in the invoice header and PDF.</div></div>
+              <i data-lucide="building-2" style="width:18px;height:18px;color:var(--primary-2)"></i>
+            </div>
+            <form id="business-form" class="form-grid" novalidate>
+              <div class="field span-2"><label>Business name</label>
+                <input class="input" name="businessName" placeholder="BillBuddy Studio"></div>
+              <div class="field span-2"><label>Business address</label>
+                <textarea class="textarea" name="businessAddress" placeholder="Shop / office, city, state, PIN"></textarea></div>
+              <div class="field"><label>Business phone</label>
+                <input class="input" name="businessPhone" maxlength="10" placeholder="9876543210"></div>
+              <div class="field"><label>Business email</label>
+                <input class="input" name="businessEmail" type="email" placeholder="billing@example.com"></div>
+              <div class="field span-2"><label>GSTIN (15 characters)</label>
+                <input class="input" name="gstNumber" maxlength="15" placeholder="22AAAAA0000A1Z5"></div>
+            </form>
+          </div>
+
+          <div class="flex gap-10 mb-16">
+            <button class="btn btn-primary" id="save-btn"><i data-lucide="check"></i> Save profile</button>
+            <button class="btn" id="reload-btn"><i data-lucide="rotate-ccw"></i> Reset changes</button>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div><div class="card-title">Change password</div>
+                <div class="card-sub">Passwords are hashed with BCrypt — never stored in plain text.</div></div>
+              <i data-lucide="shield-check" style="width:18px;height:18px;color:var(--income)"></i>
+            </div>
+            <form id="password-form" class="form-grid" novalidate>
+              <div class="field span-2"><label>Current password</label>
+                <input class="input" name="currentPassword" type="password" autocomplete="current-password" required></div>
+              <div class="field"><label>New password</label>
+                <input class="input" name="newPassword" type="password" autocomplete="new-password" required></div>
+              <div class="field"><label>Confirm new password</label>
+                <input class="input" name="confirmPassword" type="password" autocomplete="new-password" required></div>
+              <div class="span-2 flex gap-10">
+                <button class="btn" type="submit"><i data-lucide="key-round"></i> Update password</button>
+                <span class="tiny muted" style="align-self:center">Minimum 8 characters with a letter and a number.</span>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div>
+          <div class="card mb-16" style="text-align:center">
+            <span class="avatar" id="avatar" style="width:72px;height:72px;border-radius:20px;font-size:22px;margin:6px auto 12px"></span>
+            <div style="font-size:16px;font-weight:650" id="display-name">—</div>
+            <div class="muted tiny" id="display-email">—</div>
+            <div class="flex gap-6" style="justify-content:center;margin-top:12px;flex-wrap:wrap">
+              <span class="badge badge-active">Active account</span>
+              <span class="badge badge-draft" id="theme-badge">Dark theme</span>
+            </div>
+            <div class="dropdown-sep" style="margin:16px 0"></div>
+            <div class="flex-between tiny" style="padding:4px 0">
+              <span class="muted">Username</span><span class="mono" id="username">—</span>
+            </div>
+            <div class="flex-between tiny" style="padding:4px 0">
+              <span class="muted">Member since</span><span id="created">—</span>
+            </div>
+            <div class="flex-between tiny" style="padding:4px 0">
+              <span class="muted">Last sign-in</span><span id="last-login">—</span>
+            </div>
+          </div>
+
+          <div class="card mb-16">
+            <div class="card-title mb-16">What's on this account</div>
+            <div class="list">
+              <a class="list-row" href="/customers.html" style="padding:9px 0">
+                <span class="kpi-icon"><i data-lucide="users"></i></span>
+                <div class="grow"><div class="list-title">Customers</div>
+                  <div class="list-sub">Your client directory</div></div>
+                <i data-lucide="chevron-right" style="width:15px;height:15px;color:var(--text-3)"></i>
+              </a>
+              <a class="list-row" href="/invoices.html" style="padding:9px 0">
+                <span class="kpi-icon"><i data-lucide="file-text"></i></span>
+                <div class="grow"><div class="list-title">Invoices</div>
+                  <div class="list-sub">Billing history</div></div>
+                <i data-lucide="chevron-right" style="width:15px;height:15px;color:var(--text-3)"></i>
+              </a>
+              <a class="list-row" href="/settings.html" style="padding:9px 0">
+                <span class="kpi-icon"><i data-lucide="settings"></i></span>
+                <div class="grow"><div class="list-title">Settings</div>
+                  <div class="list-sub">Theme, invoice prefix and reminders</div></div>
+                <i data-lucide="chevron-right" style="width:15px;height:15px;color:var(--text-3)"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="card tight" style="background:linear-gradient(160deg,rgba(124,92,252,.12),rgba(124,92,252,.03));border-color:rgba(124,92,252,.24)">
+            <div class="flex gap-10" style="align-items:flex-start">
+              <i data-lucide="database" style="width:18px;height:18px;color:var(--primary-2);flex:0 0 auto;margin-top:1px"></i>
+              <div><div style="font-size:12.5px;font-weight:600">One database, two apps</div>
+                <div class="tiny muted" style="margin-top:3px">The console app and this website read and write the same MySQL records. Signing in here does not interrupt the console.</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/assets/lucide.min.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/pages/profile.js"></script>
+</body>
+</html>

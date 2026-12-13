@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard · BillBuddy</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <main class="main">
+    <div class="content">
+      <div class="flex-between wrap gap-14 mb-24">
+        <div>
+          <div class="h1" id="greeting">Dashboard</div>
+          <div class="muted" id="greeting-sub" style="margin-top:3px">Your finances at a glance.</div>
+        </div>
+        <div class="flex gap-10 no-print">
+          <a class="btn" href="/reports.html"><i data-lucide="bar-chart-3"></i> Reports</a>
+          <a class="btn btn-primary" href="/invoices.html?new=1"><i data-lucide="plus"></i> New invoice</a>
+        </div>
+      </div>
+
+      <!-- Summary cards -->
+      <div class="grid grid-4 mb-16" id="summary-cards">
+        <div class="card kpi"><div class="skeleton" style="height:88px"></div></div>
+        <div class="card kpi"><div class="skeleton" style="height:88px"></div></div>
+        <div class="card kpi"><div class="skeleton" style="height:88px"></div></div>
+        <div class="card kpi"><div class="skeleton" style="height:88px"></div></div>
+      </div>
+
+      <!-- KPI strip -->
+      <div class="stat-strip mb-16" id="kpi-strip">
+        <div><div class="label">Customers</div><div class="value">—</div></div>
+        <div><div class="label">Invoices</div><div class="value">—</div></div>
+        <div><div class="label">Awaiting payment</div><div class="value">—</div></div>
+        <div><div class="label">Unread reminders</div><div class="value">—</div></div>
+      </div>
+
+      <!-- Charts row 1 -->
+      <div class="grid grid-2-1 mb-16">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Income vs expenses</div>
+              <div class="card-sub" id="trend-sub">Across the selected period</div>
+            </div>
+            <div class="flex gap-14 tiny muted">
+              <span class="legend-item"><span class="legend-dot" style="background:var(--income)"></span>Income</span>
+              <span class="legend-item"><span class="legend-dot" style="background:var(--expense)"></span>Expenses</span>
+            </div>
+          </div>
+          <div class="chart-box md"><canvas id="chart-income-expense"></canvas></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Where the money goes</div>
+              <div class="card-sub">Expenses by category</div>
+            </div>
+          </div>
+          <div class="chart-box sm"><canvas id="chart-expense-doughnut"></canvas></div>
+          <div class="list" id="expense-legend" style="margin-top:8px"></div>
+        </div>
+      </div>
+
+      <!-- Charts row 2 -->
+      <div class="grid grid-2 mb-16">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Monthly cash flow</div>
+              <div class="card-sub" id="cashflow-sub">Net of income and expenses</div>
+            </div>
+            <span class="badge badge-income" id="savings-badge">—</span>
+          </div>
+          <div class="chart-box md"><canvas id="chart-cashflow"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Category analysis</div>
+              <div class="card-sub">Top spending categories this period</div>
+            </div>
+            <a class="btn btn-sm" href="/categories.html">Manage</a>
+          </div>
+          <div class="list" id="category-analysis"></div>
+        </div>
+      </div>
+
+      <!-- Activity -->
+      <div class="grid grid-2-1 mb-16">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Recent transactions</div>
+              <div class="card-sub">Latest personal income and expenses</div>
+            </div>
+            <a class="btn btn-sm" href="/transactions.html">View all</a>
+          </div>
+          <div class="list" id="recent-transactions"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Upcoming &amp; overdue</div>
+              <div class="card-sub">Invoices that need attention</div>
+            </div>
+          </div>
+          <div class="tabs" style="margin-bottom:12px">
+            <button class="tab active" data-attention="upcoming">Upcoming</button>
+            <button class="tab" data-attention="overdue">Overdue</button>
+            <button class="tab" data-attention="reminders">Reminders</button>
+          </div>
+          <div class="list" id="attention-list"></div>
+        </div>
+      </div>
+
+      <!-- Recent invoices + quick actions -->
+      <div class="grid grid-2-1">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Recent invoices</div>
+              <div class="card-sub">Newest first</div>
+            </div>
+            <a class="btn btn-sm" href="/invoices.html">All invoices</a>
+          </div>
+          <div class="table-wrap">
+            <table class="data">
+              <thead><tr><th>Invoice</th><th>Customer</th><th>Due</th><th>Status</th><th class="num">Amount</th></tr></thead>
+              <tbody id="recent-invoices"><tr><td colspan="5"><div class="skeleton" style="height:18px"></div></td></tr></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Quick actions</div>
+              <div class="card-sub">Jump straight in</div>
+            </div>
+          </div>
+          <div class="quick-actions">
+            <a class="quick-action" href="/income.html?new=1">
+              <span class="qa-icon"><i data-lucide="trending-up"></i></span>
+              <span><span class="qa-title">Add income</span><br><span class="qa-sub">Record money in</span></span>
+            </a>
+            <a class="quick-action" href="/expenses.html?new=1">
+              <span class="qa-icon"><i data-lucide="trending-down"></i></span>
+              <span><span class="qa-title">Add expense</span><br><span class="qa-sub">Record money out</span></span>
+            </a>
+            <a class="quick-action" href="/customers.html?new=1">
+              <span class="qa-icon"><i data-lucide="user-plus"></i></span>
+              <span><span class="qa-title">New customer</span><br><span class="qa-sub">Add a client</span></span>
+            </a>
+            <a class="quick-action" href="/invoices.html?new=1">
+              <span class="qa-icon"><i data-lucide="file-plus-2"></i></span>
+              <span><span class="qa-title">Create invoice</span><br><span class="qa-sub">Bill a customer</span></span>
+            </a>
+            <a class="quick-action" href="/payments.html?new=1">
+              <span class="qa-icon"><i data-lucide="credit-card"></i></span>
+              <span><span class="qa-title">Record payment</span><br><span class="qa-sub">Settle an invoice</span></span>
+            </a>
+            <a class="quick-action" href="/recurring-bills.html?new=1">
+              <span class="qa-icon"><i data-lucide="repeat"></i></span>
+              <span><span class="qa-title">Recurring bill</span><br><span class="qa-sub">Automate a due date</span></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/assets/lucide.min.js"></script>
+  <script src="/assets/chart.umd.min.js"></script>
+  <script src="/assets/jspdf.umd.min.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/pages/dashboard.js"></script>
+</body>
+</html>
